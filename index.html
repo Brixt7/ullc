@@ -16,6 +16,7 @@
 // link app
 const APP_URL = "https://ullcoperation.streamlit.app";
 document.getElementById("app").src = APP_URL.replace(/\/+$/, "") + "/?embed=true";
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
