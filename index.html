@@ -16,6 +16,24 @@
 // link app
 const APP_URL = "https://ullcoperation.streamlit.app";
 document.getElementById("app").src = APP_URL.replace(/\/+$/, "") + "/?embed=true";
+// bila skrin dipusing, paksa saiz app ikut skrin baru (tanpa reload, data tak hilang)
+const frame = document.getElementById("app");
+function fit(nudge) {
+  frame.style.width = (window.innerWidth + 8) + "px";
+  frame.style.height = (window.innerHeight + 51 - nudge) + "px";
+}
+let timers = [];
+function refit() {
+  timers.forEach(clearTimeout);
+  fit(1);
+  timers = [100, 400, 1000].flatMap(t => [setTimeout(fit, t, 1), setTimeout(fit, t + 60, 0)]);
+}
+addEventListener("resize", refit);
+addEventListener("orientationchange", refit);
+addEventListener("pageshow", refit);
+if (screen.orientation) screen.orientation.addEventListener("change", refit);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refit(); });
+refit();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
 </body>
